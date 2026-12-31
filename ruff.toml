@@ -1,0 +1,20 @@
+line-length = 120
+
+[lint]
+select = ["ALL"]
+ignore = [
+    "CPY001",  # nagłówek z prawami autorskimi - niepotrzebny w projekcie na zajęcia
+    "COM812",  # konflikt z formatterem (ruff format)
+    "D203",    # wykluczają się z D211/D212 - wybieramy jeden styl docstringów
+    "D213",
+    "T201",    # print - aplikacja konsolowa wypisuje wyniki przez print
+]
+
+[lint.per-file-ignores]
+"tests/**" = [
+    "S101",     # assert w testach jest poprawny
+    "PLR2004",  # konkretne liczby w testach są w porządku
+    "D",        # testy nie muszą mieć docstringów
+    "ANN",      # ani adnotacji typów
+    "INP001",
+]
